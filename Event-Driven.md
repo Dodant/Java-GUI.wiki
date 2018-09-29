@@ -1,5 +1,5 @@
 
-​```java
+​```Java
 
 import java.awt.*;
 import java.awt.event.*;
@@ -36,3 +36,20 @@ class **MyActionListener** implements **ActionListener**{ // 인터페이스를 
 ```
 
 ### 별도로 외부에 클래스을 만들어주는 편이다. 
+
+
+###콘솔에 띄울 수도 있다.
+
+```java
+class MyActionListener implements ActionListener{
+ public void actionPerformed(ActionEvent e){
+  JButton b = (JButton)e.getSource();
+  if(b.getText().equals("A"))
+   System.out.println("a");
+  else if(b.getText().equals("B"))
+   System.out.println("b");
+  else
+   System.out.println("c");
+ }
+}
+```
