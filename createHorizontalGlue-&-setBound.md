@@ -61,3 +61,5 @@ public class Layout extends JFrame {
 	}  
 }
 ```
+
+    createHorizontalGlue()나 createHorizontalStrut(100)은 Static 메소드라 클래스명.~~~로 실행해야한다.
