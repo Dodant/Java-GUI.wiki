@@ -6,7 +6,7 @@
 
 ## 마우스를 클릭하면 클릭한 위치에 라벨이 재배치되는 프로그램
 ### Listener를 내부클래스로 작성
-**인터페이스를 구현할 때 재작성하지 않더라도 모든 메소드를 가져와야 한다**
+**인터페이스를 구현할 때 재작성하지 않더라도 모든 추상 메소드를 가져와야 한다**
 ```java
 import java.awt.*;
 import java.awt.event.*;
@@ -143,3 +143,5 @@ public class BoxLay extends JFrame {
 }
 
 ```
+
+**ActionEvent e는 이벤트객체**
