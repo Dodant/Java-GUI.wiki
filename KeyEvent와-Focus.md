@@ -1,3 +1,7 @@
+### Focus : 입력가능한 컴포넌트가 여러개 있을 때 입력받을 수 있는 독점 권한
+
+`***.setFocusable(Boolean)`
+
 ```java
 import javax.swing.*;
 import java.awt.event.*;
