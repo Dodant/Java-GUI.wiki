@@ -145,3 +145,90 @@ public class BoxLay extends JFrame {
 ```
 
 **ActionEvent e는 이벤트객체**
+
+
+## 마우스를 버튼 위로 올리면(mouseEntered) 소문자로 바뀌는 프로그램
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+
+public class BoxLay extends JFrame {
+	BoxLay() {
+		setTitle("버튼에 Mouse 이벤트 리스너 작성");
+		setLayout(new FlowLayout());
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		JButton btnA = new JButton("A");
+		for (int i = 0; i < 26; i++) {
+			btnA = new JButton(Character.toString((char)('A'+ i)));
+			btnA.addMouseListener(new MouseListener() {
+				public void mouseEntered(MouseEvent e) {
+					JButton btnA = (JButton) e.getSource();
+					btnA.setText(btnA.getText().toLowerCase());
+				}
+				public void mouseExited(MouseEvent e) {
+					JButton btnA = (JButton) e.getSource();
+					btnA.setText(btnA.getText().toUpperCase());
+				}
+				public void mouseClicked(MouseEvent arg0) {
+				}
+				public void mousePressed(MouseEvent e) {
+				}
+				public void mouseReleased(MouseEvent e) {
+				}
+			});
+			btnA.setBounds(i*15, i*15, 50, 30);  
+			add(btnA);
+		}
+		add(btnA);
+		setSize(300, 150);
+		setVisible(true);
+	}
+	public static void main(String[] args) {
+		new BoxLay();
+	}
+}
+```
+
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+
+public class BoxLay extends JFrame implements MouseListener {
+	BoxLay() {
+		setTitle("버튼에 Mouse 이벤트 리스너 작성");
+		setLayout(new FlowLayout());
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		JButton btnA = new JButton("A");
+		for (int i = 0; i < 26; i++) {
+			btnA = new JButton(Character.toString((char)('A'+ i)));
+			btnA.addMouseListener(this);
+			btnA.setBounds(i*15, i*15, 50, 30);  
+			add(btnA);
+		}
+		add(btnA);
+		setSize(300, 150);
+		setVisible(true);
+	}
+	public void mouseEntered(MouseEvent e) {
+		JButton btnA = (JButton) e.getSource();
+		btnA.setText(btnA.getText().toLowerCase());
+	}
+	public void mouseExited(MouseEvent e) {
+		JButton btnA = (JButton) e.getSource();
+		btnA.setText(btnA.getText().toUpperCase());
+	}
+	public void mouseClicked(MouseEvent arg0) {
+	}
+	public void mousePressed(MouseEvent e) {
+	}
+	public void mouseReleased(MouseEvent e) {
+	}
+	public static void main(String[] args) {
+		new BoxLay();
+	}
+}
+```
