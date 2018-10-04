@@ -1,0 +1,80 @@
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+import java.util.*;
+
+public class KeyFocusPlay extends JFrame {
+
+	int num;
+	JPanel[] panel = new JPanel[3];
+	JLabel[] label = new JLabel[3];
+	MyListener Listener = new MyListener();
+
+	KeyFocusPlay() {
+		setTitle("Focus 예제");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new GridLayout());
+		for (int i = 0; i < 3; i++) {
+			panel[i] = new JPanel();
+			label[i] = new JLabel("label " + (i + 1));
+			panel[i].addKeyListener(Listener);
+			panel[i].addFocusListener(Listener);
+			panel[i].add(label[i]);
+			panel[i].setFocusable(true);
+			this.add(panel[i]);
+		}
+		panel[0].setBackground(Color.BLUE);
+		panel[1].setBackground(Color.WHITE);
+		panel[2].setBackground(Color.RED);
+		setSize(500, 200);
+		this.setVisible(true);
+		panel[0].requestFocus();
+	}
+
+	class MyListener extends KeyAdapter implements FocusListener {
+		public void keyPressed(KeyEvent e) {
+			JPanel tp = (JPanel) e.getSource();
+			if (tp == panel[0])
+				num = 0;
+			else if (tp == panel[1])
+				num = 1;
+			else
+				num = 2;
+
+			label[num].setText(KeyEvent.getKeyText(e.getKeyCode()));
+			System.out.println("현재 패널은 " + (num) + "번 입니다.");
+			if (e.getKeyChar() == 'q') {
+				panel[0].requestFocus();
+			} else if (e.getKeyChar() == 'w') {
+				panel[1].requestFocus();
+			} else if (e.getKeyChar() == 'e') {
+				panel[2].requestFocus();
+			}
+		}
+		public void focusGained(FocusEvent e) {
+			JPanel tp = (JPanel) e.getSource();
+			if (tp == panel[0])
+				num = 0;
+			else if (tp == panel[1])
+				num = 1;
+			else
+				num = 2;
+			System.out.println(num + " focus gain");
+		}
+		public void focusLost(FocusEvent e) {
+			JPanel tp = (JPanel) e.getSource();
+			if (tp == panel[0])
+				num = 0;
+			else if (tp == panel[1])
+				num = 1;
+			else
+				num = 2;
+			System.out.println(num + " focus lost");
+		}
+	}
+	public static void main(String[] args) {
+		new KeyFocusPlay();
+	}
+}
+```
