@@ -82,3 +82,43 @@ public class KeyFocusPlay extends JFrame {
 	}
 }
 ```
+
+## Focus를 받으면 대문자로 바뀌는 프로그램
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+import java.util.*;
+
+public class WhatIsFocus extends JFrame implements FocusListener{
+	public WhatIsFocus() {
+		setTitle("What Is Focus?");
+		setLayout(new FlowLayout());
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		JButton btn1 = new JButton("A");
+		JButton btn2 = new JButton("B");
+		JButton btn3 = new JButton("C");
+		btn1.addFocusListener(this);
+		btn2.addFocusListener(this);
+		btn3.addFocusListener(this);
+		add(btn1); add(btn2); add(btn3);
+		
+		setSize(300, 100);
+		setVisible(true);
+	}
+	public static void main(String[] args){
+		new WhatIsFocus();
+	}
+	@Override
+	public void focusGained(FocusEvent e) {
+		JButton btnA = (JButton) e.getSource();
+		btnA.setText(btnA.getText().toUpperCase());
+	}
+	@Override
+	public void focusLost(FocusEvent e) {
+		JButton btnA = (JButton) e.getSource();
+		btnA.setText(btnA.getText().toLowerCase());
+	}
+}
+```
