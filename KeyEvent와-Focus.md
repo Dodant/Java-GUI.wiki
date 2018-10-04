@@ -107,9 +107,6 @@ public class WhatIsFocus extends JFrame implements FocusListener{
 		setSize(300, 100);
 		setVisible(true);
 	}
-	public static void main(String[] args){
-		new WhatIsFocus();
-	}
 	@Override
 	public void focusGained(FocusEvent e) {
 		JButton btnA = (JButton) e.getSource();
@@ -119,6 +116,9 @@ public class WhatIsFocus extends JFrame implements FocusListener{
 	public void focusLost(FocusEvent e) {
 		JButton btnA = (JButton) e.getSource();
 		btnA.setText(btnA.getText().toLowerCase());
+	}
+        public static void main(String[] args){
+		new WhatIsFocus();
 	}
 }
 ```
