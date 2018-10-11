@@ -1,4 +1,4 @@
-### 입력한 키의 getKeyCode와 getKeyChar를 알아내는 프로그램
+## 입력한 키의 getKeyCode와 getKeyChar를 알아내는 프로그램
 
 `e.getKeyCode()` , `e.getKeyChar()` , `e.getKeyText()`
 
@@ -54,7 +54,8 @@ public class KeyListenerEx extends JFrame {
 }
 ```
 
-### keyPressed()와 keyTyped()의 차이
+## keyPressed()와 keyTyped()의 차이
+### 문자키와 가상키
 ```JAVA
 import javax.swing.*;
 import java.awt.event.*;
