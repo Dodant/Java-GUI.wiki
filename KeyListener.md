@@ -2,6 +2,7 @@
 
 `e.getKeyCode()` , `e.getKeyChar()` , `e.getKeyText()`
 
+`contentPane.setFocusable(true);` , `contentPane.requestFocus();`의 위치가 중요
 ```java
 import javax.swing.*;
 import java.awt.event.*;
