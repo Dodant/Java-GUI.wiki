@@ -1,0 +1,104 @@
+### 입력한 키의 getKeyCode와 getKeyChar를 알아내는 프로그램
+
+`e.getKeyCode()` , `e.getKeyChar()` , `e.getKeyText()`
+
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+
+public class KeyListenerEx extends JFrame {
+	JPanel contentPane = new JPanel();
+	JLabel[] keyMessage;
+
+	KeyListenerEx() {
+		setTitle("KeyListener 예제");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setContentPane(contentPane);
+		contentPane.addKeyListener(new MyKeyListener());
+		keyMessage = new JLabel[3];
+		keyMessage[0] = new JLabel("  getKeyCode()  ");
+		keyMessage[1] = new JLabel("  getKeyChar()  ");
+		keyMessage[2] = new JLabel("  getKeyText()  ");
+		for (int i = 0; i < keyMessage.length; i++) {
+			contentPane.add(keyMessage[i]);
+			keyMessage[i].setOpaque(true); // JComponent 컴포넌트에 바탕색을 지정하기 위해서는
+											// 사전에 컴포넌트가 불투명함을 지정하여야 한다.
+			keyMessage[i].setBackground(Color.CYAN);
+		}
+		setSize(300, 150);
+		setVisible(true);
+		contentPane.setFocusable(true);
+		contentPane.requestFocus();
+	}
+
+	class MyKeyListener extends KeyAdapter {
+		public void keyPressed(KeyEvent e) {
+			int keyCode = e.getKeyCode();
+			char keyChar = e.getKeyChar();
+			keyMessage[0].setText(Integer.toString(keyCode));
+			keyMessage[1].setText(Character.toString(keyChar));
+			keyMessage[2].setText(e.getKeyText(keyCode));
+			System.out.println("KeyPressed");
+		}
+		public void keyReleased(KeyEvent e) {
+			System.out.println("KeyReleased");
+		}
+		public void keyTyped(KeyEvent e) {
+			System.out.println("KeyTyped");
+		}
+	}
+	public static void main(String[] args) {
+		new KeyListenerEx();
+	}
+}
+```
+
+### keyPressed()와 keyTyped()의 차이
+```JAVA
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+
+public class MyKeyevent extends JFrame implements KeyListener {
+	JPanel contentPane = new JPanel();
+	JLabel lb = new JLabel();
+	JLabel lb1 = new JLabel();
+
+	MyKeyevent() {
+		setTitle("KeyListener 예제");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setContentPane(contentPane);
+		setSize(300, 150);
+		setVisible(true);
+		lb.setText("Label");
+		lb1.setText("Tag");
+		contentPane.addKeyListener(this);
+		contentPane.add(lb);
+		contentPane.add(lb1);
+		contentPane.setFocusable(true);
+		contentPane.requestFocus();
+	}
+	public static void main(String[] args) {
+		new MyKeyevent();
+	}
+	@Override
+	public void keyPressed(KeyEvent e) {
+		//non unicode일 때 많이 사용 (unicode 포함)
+		int keyCode = e.getKeyCode();
+		if(keyCode == KeyEvent.VK_SHIFT) 
+			System.out.println("shift가 눌렸습니다");
+		lb1.setText(e.getKeyText(keyCode));
+	}
+	@Override
+	public void keyReleased(KeyEvent e) {
+	}
+	@Override
+	public void keyTyped(KeyEvent e) {
+		char keyChar = e.getKeyChar();
+		if(keyChar == 'p') 
+			System.out.println("p가 눌렸습니다");
+		lb.setText(Character.toString(e.getKeyChar()));
+	}
+}
+```
