@@ -23,8 +23,8 @@ public class KeyListenerEx extends JFrame {
 		keyMessage[2] = new JLabel("  getKeyText()  ");
 		for (int i = 0; i < keyMessage.length; i++) {
 			contentPane.add(keyMessage[i]);
-			keyMessage[i].setOpaque(true); // JComponent 컴포넌트에 바탕색을 지정하기 위해서는
-											// 사전에 컴포넌트가 불투명함을 지정하여야 한다.
+			keyMessage[i].setOpaque(true);  
+                        // JComponent 컴포넌트에 바탕색을 지정하기 위해서는 사전에 컴포넌트가 불투명함을 지정하여야 한다.
 			keyMessage[i].setBackground(Color.CYAN);
 		}
 		setSize(300, 150);
