@@ -50,7 +50,8 @@ public class SwingAPIEx extends JFrame {
 }
 ```
 
-##모양정보 가져오기
+
+## 모양정보 가져오기
 ```java
 import javax.swing.*;
 import java.awt.event.*;
