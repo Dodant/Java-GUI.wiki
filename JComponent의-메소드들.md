@@ -21,9 +21,7 @@ public class SwingAPIEx extends JFrame {
 		setSize(250, 200);
 		setVisible(true);
 	}
-
 	class MyButtonListener implements ActionListener {
-
 		@Override
 		public void actionPerformed(ActionEvent e) {
 
@@ -43,7 +41,6 @@ public class SwingAPIEx extends JFrame {
 			System.out.println("크기 =(" + c.getWidth() + "," + c.getHeight() + ")");
 		}
 	}
-
 	public static void main(String[] args) {
 		new SwingAPIEx();
 	}
@@ -84,9 +81,7 @@ public class SwingAPIEx extends JFrame {
 		setSize(250, 200);
 		setVisible(true);
 	}
-
 	class MyButtonListener implements ActionListener {
-
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			// 선택된 버튼 알아내기
@@ -115,9 +110,19 @@ public class SwingAPIEx extends JFrame {
 			}
 		}
 	}
-
 	public static void main(String[] args) {
 		new SwingAPIEx();
 	}
 }
 ```
+
+### 작동하지 않는 버튼
+```java
+b3 = new JButton("작동하지 않는 버튼"); 
+b3.setEnabled(false);`
+```
+`setEnabled(boolean)`으로 활성화/비활성화를 설정할 수 있다. 하지만 버튼이 사라지진 않는다.
+버튼이 사라지게 하려면 `setVisible(false)`를 추가한다.
+
+
+
