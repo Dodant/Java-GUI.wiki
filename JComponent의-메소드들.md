@@ -125,4 +125,40 @@ b3.setEnabled(false);`
 버튼이 사라지게 하려면 `setVisible(false)`를 추가한다.
 
 
+## setOpaque
+```java
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
 
+public class SwingAPIEx extends JFrame {
+	Container cp = getContentPane();;
+
+	SwingAPIEx() {
+		setTitle("Swing 공통 메소드 예제");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setSize(300, 300);
+		cp.setLayout(new FlowLayout());
+		JPanel outer = new JPanel();
+		outer.setBackground(Color.GREEN);
+		outer.setLayout(new FlowLayout());
+		JPanel inner = new JPanel();
+		inner.setBackground(Color.YELLOW);
+		inner.setLayout(new FlowLayout());
+		
+		JButton btn1 = new JButton("Button");
+		btn1.setBackground(Color.WHITE);
+		inner.add(btn1);
+		outer.add(inner);
+		cp.add(outer);
+		
+		inner.setOpaque(false);
+		btn1.setOpaque(true);
+		setVisible(true);
+	}
+
+	public static void main(String[] args) {
+		new SwingAPIEx();
+	}
+}
+```
