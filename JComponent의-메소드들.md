@@ -162,3 +162,5 @@ public class SwingAPIEx extends JFrame {
 	}
 }
 ```
+### 외곽선 보이기
+`inner.setBorder(BorderFactory.createLineBorder(Color.BLACK));`
