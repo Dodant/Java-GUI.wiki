@@ -1,3 +1,4 @@
+### 이미지는 프로젝트 폴더에 옮겨놔야 한다. (이미지 형식은 jpg, png, gif)
 ```java
 
 import javax.swing.*;
@@ -24,3 +25,4 @@ public class LabelEx extends JFrame {
 	}
 }
 ```
+### JLabel은 출력만 할 뿐 리스너를 달 수 없다.
