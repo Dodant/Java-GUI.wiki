@@ -1,4 +1,3 @@
-# Welcome to the Java-GUI wiki!
 
 ### 카드레이아웃을 설정하여 1초마다 card가 바뀌게 하는 GUI.
 
