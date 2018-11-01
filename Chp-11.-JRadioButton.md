@@ -48,7 +48,10 @@ import javax.swing.*;
 public class RadioButtonItemEventEx extends JFrame {
 	private JRadioButton[] radio = new JRadioButton[3];
 	private String[] text = { "사과", "배", "체리" };
-	private ImageIcon[] image = { new ImageIcon("images/apple.jpg"), new ImageIcon("images/pear.jpg"), new ImageIcon("images/cherry.jpg") };
+	private ImageIcon[] image = { 
+			new ImageIcon("images/apple.jpg"), 
+			new ImageIcon("images/pear.jpg"), 
+			new ImageIcon("images/cherry.jpg") };
 	private JLabel imageLabel = new JLabel();
 
 	public RadioButtonItemEventEx() {
