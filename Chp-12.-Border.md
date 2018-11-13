@@ -106,3 +106,48 @@ public class BorderTest extends JFrame {
 	}
 }
 ```
+
+
+```java
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.border.LineBorder;
+import javax.swing.border.TitledBorder;
+
+public class Test extends JFrame{
+	Container cp = getContentPane();
+	JPanel country = new JPanel();
+	JPanel Tree = new JPanel();
+
+	public Test(){
+		setContentPane(cp);
+		cp.setLayout(new FlowLayout());
+		country.add(new JLabel("Korea"));
+		country.add(new JLabel("Japan"));
+		country.add(new JLabel("China"));
+		
+		Border border = BorderFactory.createLineBorder(Color.RED);
+		Border counBorder = BorderFactory.createTitledBorder(border, "나라");
+		Border border1 = BorderFactory.createLineBorder(Color.RED);
+		Border treeBorder = BorderFactory.createTitledBorder(border1, "꽃");
+		
+		Tree.add(new JLabel("소나무"));
+		Tree.add(new JLabel("대나무"));
+		Tree.add(new JLabel("벗꽃나무"));
+		
+		country.setBorder(counBorder);
+		Tree.setBorder(treeBorder);
+		
+		cp.add(country);
+		cp.add(Tree);
+		
+		setSize(300, 300);
+		setLocationByPlatform(true);
+		setVisible(true);
+	}
+	public static void main(String[] agrs){
+		new Test();
+	}
+}
+```
