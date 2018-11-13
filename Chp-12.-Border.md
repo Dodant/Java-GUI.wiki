@@ -1,3 +1,5 @@
+`label.setPreferredSize(new Dimension(50, 100));` 선호사이즈: 여건이 되면 이렇게 해줘라
+
 ```java
 import javax.swing.border.*;
 import javax.swing.*;
