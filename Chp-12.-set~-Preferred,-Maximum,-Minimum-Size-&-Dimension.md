@@ -9,7 +9,7 @@ public class ComponentSizeEx extends JFrame {
 		setTitle("SetComponentSize Test");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		makeUI();
-		setSize(400, 300);
+		setSize(700, 200);
 		setVisible(true);
 	}
 
@@ -21,18 +21,19 @@ public class ComponentSizeEx extends JFrame {
 		JLabel lb3 = new JLabel("Component3");
 		
 		Dimension defaultD = lb1.getPreferredSize();
-		Dimension preferSize = new Dimension(30, 30);
-		preferSize.width = (int) (defaultD.width * 1.5);
+		Dimension preferSize = new Dimension((int) (defaultD.width * 1.5) , 50);
 		lb1.setPreferredSize(preferSize);
+		lb2.setPreferredSize(defaultD);
+		lb3.setPreferredSize(defaultD);
 		lb1.setMaximumSize(preferSize);
 		lb1.setMinimumSize(preferSize);
 		
-		Dimension maxsize = new Dimension(30, 30);
+		Dimension maxsize = new Dimension(50, 50);
 		maxsize.width = (int)(preferSize.width * 2);
 		lb2.setMaximumSize(maxsize);
 		lb3.setMaximumSize(maxsize);
 		
-		Dimension minsize = new Dimension(30, 30);
+		Dimension minsize = new Dimension(50, 50);
 		minsize.width = (int)(preferSize.width * 0.5);
 		lb2.setMinimumSize(minsize);
 		lb3.setMinimumSize(minsize);
@@ -59,4 +60,5 @@ public class ComponentSizeEx extends JFrame {
 		new ComponentSizeEx();
 	}
 }
+
 ```
